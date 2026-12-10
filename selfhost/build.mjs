@@ -56,7 +56,7 @@ for (const [before,after,expected=1] of [
 // The recovered fleet page puts the motorcycle heading immediately after the truck section.
 const nextFleetHeading = 'Ct.jsx("h3",{className:"text-xl font-bold text-slate-900 mt-8",children:"Flotte de motos, VTC et taxis : transport de personnes et livraison"})';
 if (correctedRouteCode.split(nextFleetHeading).length !== 2) throw Error('Expected one fleet article insertion point');
-const truckQuoteLink = 'Ct.jsx("p",{children:Ct.jsx("a",{href:"https://transportassur.com/devis?besoin=flotte-pl",className:"text-primary-700 underline",children:"Demander un devis pour ma flotte de poids lourds sur TransportAssur"})})';
+const truckQuoteLink = 'Ct.jsx("p",{children:Ct.jsx("a",{href:"https://transportassur.com/devis?besoin=flotte-pl&utm_source=xcr&utm_medium=referral&utm_campaign=xcr_flotte_poids_lourds",className:"text-primary-700 underline",children:"Demander un devis pour ma flotte de poids lourds sur TransportAssur"})})';
 correctedRouteCode = correctedRouteCode.replace(nextFleetHeading, truckQuoteLink + ',' + nextFleetHeading);
 await fs.writeFile(recoveredEntryPath,rewriteProductClaims(rewriteProductMetadata(rewritePartnerLandingSeo(optimizeHomeIllustrations(rewriteHomeIllustrations(linkHomeAgencies(rewriteHomeClaims(rewriteHomeResponseTimes(rewritePublicReception(rewriteContactSeo(correctedRouteCode)))))))))));
 const appRoutes=[...new Set([...recoveredCode.matchAll(/path:"(\/[^"]*)",element:/g)].map(match=>match[1]))].sort();
